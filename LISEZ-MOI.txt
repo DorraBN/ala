@@ -10,3 +10,7 @@ Miniature d'une video : une image du meme nom (video-3.jpg) ou poster-3.webp dan
 
 PHOTO DE PROFIL
 Mets une image nommee profil.jpg (ou profil.png / profil.webp) dans media/ puis relance la mise a jour. Elle apparait en rond en haut de la page (sinon les initiales AN).
+
+GITHUB (mise a jour automatique)
+Le fichier .github/workflows/media.yml regenere media.js tout seul : ajoute une photo dans media/ sur GitHub (git push),
+attends ~1 minute, le site se met a jour. Dossier fonts/ obligatoire (police du titre).
