@@ -65,9 +65,9 @@
   "it": "Struttura del tetto"
  },
  "photo-16.webp": {
-  "fr": "Escalier et ossature du palier",
-  "en": "Staircase and landing frame",
-  "it": "Scala e struttura del pianerottolo"
+  "fr": "Ossature de plancher, vue d’ensemble",
+  "en": "Floor framing, overall view",
+  "it": "Ossatura del solaio, vista d’insieme"
  },
  "video-1.mp4": {
   "fr": "Ossature et panneaux métalliques",
@@ -85,8 +85,88 @@
   "it": "Giunzione metallica, primo piano"
  },
  "photo-18.webp": {
-  "fr": "Ossature du palier, vue d’ensemble",
-  "en": "Landing frame, overall view",
-  "it": "Struttura del pianerottolo, vista d’insieme"
+  "fr": "Ossature de plancher, vue de dessus",
+  "en": "Floor framing, view from above",
+  "it": "Ossatura del solaio, vista dall’alto"
+ },
+ "photo-19.webp": {
+  "fr": "Charpente métallique en cours de montage",
+  "en": "Steel structure being erected",
+  "it": "Struttura metallica in fase di montaggio"
+ },
+ "photo-20.webp": {
+  "fr": "Pannes de toiture, vue en hauteur",
+  "en": "Roof purlins, view from above",
+  "it": "Arcarecci del tetto, vista dall’alto"
+ },
+ "photo-21.webp": {
+  "fr": "Fabrication d’une ossature métallique",
+  "en": "Fabricating a metal framework",
+  "it": "Fabbricazione di un’ossatura metallica"
+ },
+ "photo-22.webp": {
+  "fr": "Ala devant un garde-corps métallique",
+  "en": "Ala by a metal railing",
+  "it": "Ala accanto a una ringhiera metallica"
+ },
+ "photo-23.webp": {
+  "fr": "Ala devant une ossature métallique",
+  "en": "Ala in front of a metal frame",
+  "it": "Ala davanti a una struttura metallica"
+ },
+ "photo-24.webp": {
+  "fr": "Garde-corps métallique devant un bardage gris",
+  "en": "Metal railing in front of grey cladding",
+  "it": "Ringhiera metallica davanti a un rivestimento grigio"
+ },
+ "photo-25.webp": {
+  "fr": "Structure métallique sous abri",
+  "en": "Metal structure under a shelter",
+  "it": "Struttura metallica sotto una tettoia"
+ },
+ "photo-26.webp": {
+  "fr": "Montants et renforts métalliques",
+  "en": "Metal uprights and braces",
+  "it": "Montanti e rinforzi metallici"
+ },
+ "photo-27.webp": {
+  "fr": "Ossatures métalliques en extérieur",
+  "en": "Metal frames outdoors",
+  "it": "Strutture metalliche all’aperto"
+ },
+ "photo-28.webp": {
+  "fr": "Charpente bleue et échelle métallique",
+  "en": "Blue steel framing and metal ladder",
+  "it": "Struttura blu e scala metallica"
+ },
+ "photo-29.webp": {
+  "fr": "Poutres métalliques en cours de fabrication",
+  "en": "Metal beams being fabricated",
+  "it": "Travi metalliche in fase di fabbricazione"
+ },
+ "video-3.mp4": {
+  "fr": "Travail sur poutres métalliques",
+  "en": "Working on metal beams",
+  "it": "Lavorazione di travi metalliche"
+ },
+ "video-4.mp4": {
+  "fr": "Soudage d’une poutre en treillis",
+  "en": "Welding a lattice girder",
+  "it": "Saldatura di una trave reticolare"
+ },
+ "video-5.mp4": {
+  "fr": "Profilé métallique percé, vue rapprochée",
+  "en": "Drilled steel section, close-up",
+  "it": "Profilato in acciaio forato, primo piano"
+ },
+ "video-6.mp4": {
+  "fr": "Assemblage d’une ossature métallique",
+  "en": "Assembling a metal framework",
+  "it": "Assemblaggio di un’ossatura metallica"
+ },
+ "video-7.mp4": {
+  "fr": "Goussets et renforts soudés",
+  "en": "Welded gussets and braces",
+  "it": "Fazzoletti e rinforzi saldati"
  }
 }
