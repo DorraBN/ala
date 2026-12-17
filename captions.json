@@ -1,0 +1,82 @@
+{
+ "photo-01.webp": {
+  "fr": "Escalier métallique, vue de côté",
+  "en": "Metal staircase, side view",
+  "it": "Scala metallica, vista laterale"
+ },
+ "photo-02.webp": {
+  "fr": "Escalier métallique, vue de face",
+  "en": "Metal staircase, front view",
+  "it": "Scala metallica, vista frontale"
+ },
+ "photo-05.webp": {
+  "fr": "Structure métallique en atelier",
+  "en": "Metal frame in the workshop",
+  "it": "Struttura metallica in officina"
+ },
+ "photo-06.webp": {
+  "fr": "Cadre avec renforts",
+  "en": "Frame with braces",
+  "it": "Telaio con rinforzi"
+ },
+ "photo-07.webp": {
+  "fr": "Profilés en acier",
+  "en": "Steel sections",
+  "it": "Profilati in acciaio"
+ },
+ "photo-08.webp": {
+  "fr": "Poutres métalliques",
+  "en": "Metal beams",
+  "it": "Travi metalliche"
+ },
+ "photo-09.webp": {
+  "fr": "Vue d’ensemble du raccord métallique",
+  "en": "Overview of the metal connection",
+  "it": "Vista d’insieme della giunzione metallica"
+ },
+ "photo-10.webp": {
+  "fr": "Détail d’un raccord métallique",
+  "en": "Metal connection detail",
+  "it": "Dettaglio di una giunzione metallica"
+ },
+ "photo-11.webp": {
+  "fr": "Cadre métallique en atelier",
+  "en": "Metal framework in the workshop",
+  "it": "Telaio metallico in officina"
+ },
+ "photo-12.webp": {
+  "fr": "Bardage métallique bleu",
+  "en": "Blue metal cladding",
+  "it": "Rivestimento metallico blu"
+ },
+ "photo-13.webp": {
+  "fr": "Bardage vert et bleu",
+  "en": "Green and blue cladding",
+  "it": "Rivestimento verde e blu"
+ },
+ "photo-14.webp": {
+  "fr": "Détail du bardage bleu",
+  "en": "Blue cladding detail",
+  "it": "Dettaglio del rivestimento blu"
+ },
+ "photo-15.webp": {
+  "fr": "Charpente de toiture",
+  "en": "Roof framing",
+  "it": "Struttura del tetto"
+ },
+ "photo-16.webp": {
+  "fr": "Escalier et ossature du palier",
+  "en": "Staircase and landing frame",
+  "it": "Scala e struttura del pianerottolo"
+ },
+ "video-1.mp4": {
+  "fr": "Ossature et panneaux métalliques",
+  "en": "Metal framing and panels",
+  "it": "Struttura e pannelli metallici"
+ },
+ "video-2.mp4": {
+  "fr": "Escalier vu du palier",
+  "en": "Staircase viewed from the landing",
+  "it": "Scala vista dal pianerottolo"
+ }
+}

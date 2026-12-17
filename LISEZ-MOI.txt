@@ -1,0 +1,12 @@
+AJOUTER UNE PHOTO OU UNE VIDEO
+1. Mets le fichier (.jpg .png .webp .mp4 ...) dans le dossier media/
+2. Double-clic sur mettre-a-jour.bat  (ou: python update_media.py)
+3. Envoie le dossier sur ton hebergement. C'est tout.
+
+Legende (optionnel) : ajoute une ligne dans captions.json
+  "mon-fichier.jpg": {"fr": "Texte FR", "en": "Text EN", "it": "Testo IT"}
+Sans legende, le nom du fichier est utilise (ex: escalier-atelier.jpg -> "Escalier atelier").
+Miniature d'une video : une image du meme nom (video-3.jpg) ou poster-3.webp dans media/.
+
+PHOTO DE PROFIL
+Mets une image nommee profil.jpg (ou profil.png / profil.webp) dans media/ puis relance la mise a jour. Elle apparait en rond en haut de la page (sinon les initiales AN).

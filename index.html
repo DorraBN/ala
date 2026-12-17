@@ -3,235 +3,317 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Portfolio de soudure d’Ala Nsira, soudeur et monteur de structures métalliques.">
+<meta name="description" content="Portfolio de soudure d’Ala Nsira, soudeur et monteur de structures métalliques à Sfax, Tunisie.">
 <title>Ala Nsira | Portfolio de soudure</title>
 <style>
-:root { --paper: #fdfcfb; --ink: #4d3533; --muted: #6f5b57; --rule: #e9e2de; --accent: #417b6e; --panel: #f8f5f2; }
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
-main { max-width: 1040px; margin: auto; padding: 28px 22px; }
-h1,h2 { font: 400 1.6rem/1.17 Georgia,serif; letter-spacing: -.025em; margin: 0 0 16px; }
-h1 { font-size: clamp(2.6rem, 7vw, 4.2rem); margin-bottom: 12px; }
-p,dl,dd { margin: 0; }
-a { color: var(--ink); text-underline-offset: 4px; text-decoration-color: var(--accent); }
-a:hover { color: var(--accent); }
-a:focus-visible,button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-.hero { display: grid; align-items: center; gap: 26px; }
-.kicker { color: var(--accent); font-weight: 650; letter-spacing: .1em; text-transform: uppercase; font-size: .72rem; margin-bottom: 10px; }
-.role { color: var(--muted); margin-bottom: 12px; }
-.lang { display:flex; flex-wrap:wrap; gap:10px; margin-top: 10px; }
-.lang button { padding: 0 7px; min-height:44px; border: 0; border-bottom: 2px solid transparent; color: var(--muted); background: none; font: inherit; cursor: pointer; }
-.lang button[aria-pressed="true"] { color: var(--ink); font-weight: 650; border-bottom-color: var(--accent); }
-.lang button:hover { text-decoration: underline; }
-.sketch { width:100%; max-width:345px; justify-self: end; display:none; color:var(--muted); }
-section { margin-top: 36px; }
-.grid { display:grid; grid-template-columns: minmax(0,1fr); gap: 8px; }
-.tile,.slot { border: 1px solid var(--rule); border-radius: 8px; padding: 11px 14px; min-width:0; }
-.tile dd,.slot small,.jobs small,.row p { color: var(--muted); }
-.tile dt { font-weight:650; }
-.tile dd { font-size:.92rem; }
-.slot { border-style:dashed; background: var(--panel); display:flex; align-items:center; gap:14px; min-height:68px; }
-.slot svg { flex:none; }
-.slot small,.jobs small { display:block; }
-.post { margin-top:12px; }
-.jobs { list-style:none; margin:0; padding:0; }
-.jobs li,.row { border-top:1px solid var(--rule); padding:10px 0; }
-.jobs li { display:grid; gap:4px; }
-.contact { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 14px; border:1px solid var(--rule); border-radius: 6px; text-decoration: none; }
-.contact:hover { text-decoration: underline; }
-footer { margin-top: 35px; font-size:.88rem; color:var(--muted); }
-@media(min-width:610px) { .grid {grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;} .jobs li {grid-template-columns:minmax(175px,1fr) minmax(0,2fr);gap:16px;} }
-@media(min-width:768px) { main {padding:42px 36px;} .hero {grid-template-columns:1.25fr 1fr;} .sketch {display:block;} }
-.hero { position:relative; isolation:isolate; overflow:hidden; min-height:330px; padding:32px 28px; border-radius:16px; background:#211f22; color:#f8f4ee; }
-.hero::before { content:''; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at 85% 90%,#7d3b24 0,transparent 53%), repeating-linear-gradient(132deg,transparent 0 12px,#f8f4ee08 13px,transparent 14px 26px); }
-.hero h1 { font-family:system-ui,sans-serif; font-size:clamp(2.9rem,8vw,5rem); font-weight:850; line-height:.98; letter-spacing:-.075em; margin-bottom:18px; }
-.hero .kicker { color:#ffbe73; }
-.hero .role { color:#ffd39e; font-weight:650; }
-.hero .lang button { color:#f3dfce; }
-.hero .lang button[aria-pressed=true] { color:#fff; border-color:#ffac58; }
-.hero button:focus-visible { outline-color:#ffac58; }
-.hero .sketch { --rule:#ffba7440; --paper:#302329; --accent:#ffac58; color:#ffcea1; filter:drop-shadow(0 0 12px #ff823276); }
-h2 { font-family:system-ui,sans-serif; font-weight:780; }
-section { margin-top:40px; }
-.tile { border-left:3px solid #b96034; background:#fff; }
-.slot { min-height:120px; border:1px solid #e8d3c4; background:linear-gradient(140deg,#fbf6ef,#f1e9e1); }
-.slot svg { color:#91401c; }
-.contact { background:#252226; color:#fff; border-color:#252226; }
-.contact:hover { background:#462f25; color:#fff; }
-@media(max-width:395px) {main {padding:16px 14px;} .hero {padding:27px 18px; min-height:0;} }
-@media(min-width:768px) { .hero {padding:38px 44px;} .slot { min-height:158px; } }
-/* Welding accents */
-.sparks { position:absolute; pointer-events:none; right:4%; bottom:7%; width:42%; height:76%; opacity:.88; color:#ffca83; }
-.sparks i { position:absolute; left:56%; top:65%; width:4px; height:12px; border-radius:50%; background:currentColor; box-shadow:0 0 9px #ff8a43; transform:rotate(var(--turn)) translateY(calc(-1 * var(--reach))); animation:ember 2.8s var(--delay) ease-out 1 both; }
-@keyframes ember { 0%,72%,100% { opacity:.13; } 18% { opacity:.95; } 52% { opacity:.45; } }
-.hero .hero-copy { position:relative; z-index:1; }
-.hero p { max-width:39ch; }
-.hero .sketch { position:relative; z-index:1; }
-.ala-stat { display:inline-flex; align-items:center; gap:12px; margin:24px 0 5px; padding:8px 14px 8px 10px; border:1px solid #fac18a52; border-radius:8px; background:#211f2270; color:#ffe2c3; font-size:.82rem; line-height:1.35; }
-.ala-stat strong { color:#ffbe73; font-size:2rem; font-weight:800; line-height:1; font-variant-numeric:tabular-nums; min-width:1.2ch; text-align:center; }
-.ala-video { position:relative; isolation:isolate; overflow:hidden; }
-.ala-video::after { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background: repeating-linear-gradient(135deg, transparent 0 13px, #7b3a1e08 14px, transparent 15px 30px); }
-.ala-gallery > *, .grid > *, .ala-contact a, .contact { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
-@media (hover:hover) { .ala-gallery > *:hover,.grid > *:hover { transform:translateY(-3px); box-shadow:0 8px 18px #3c1b1414; } }
-@media (max-width:600px) { .sparks { right:0; bottom:3%; opacity:.49; width:34%; } .sparks i { scale:.65; } }
-@media (prefers-reduced-motion:reduce) { .sparks i { animation:none; } .ala-gallery > *, .grid > *, .ala-contact a,.contact { transition:none; } }
-
-header { scroll-margin-top:64px; }
-section { scroll-margin-top:74px; }
-.site-nav { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0 10px; padding:0 5px; margin-bottom:12px; position:sticky; top:0; z-index:4; background:var(--paper); border-bottom:1px solid var(--rule); }
-.site-nav a { min-height:44px; display:inline-flex; align-items:center; text-decoration:none; font-size:.86rem; font-weight:670; }
-.site-nav a:hover { text-decoration:underline; }
-.slot:has(video),.slot:has(iframe),.slot:has(img) { display:block; padding:0; }
-.slot video,.slot iframe,.slot img { display:block; width:100%; aspect-ratio:16/9; height:auto; object-fit:cover; border:0; border-radius:7px; }
-.slot iframe { aspect-ratio:16/9; }
-.slot figcaption { padding:9px 12px; }
-figure.slot { margin:0; }
-@media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } .reveal { animation:appear .48s both; } @keyframes appear { from { opacity:.58;transform:translateY(9px); } to { opacity:1;transform:none; } } }
-@media(max-width:360px) { .site-nav a {font-size:.75rem;} }
-/* Brushed steel with warm pools of light and quiet, opaque reading panels. */
-html { color-scheme:dark; }
-body {
-  background-color:#181b20;
-  background-image:
-    radial-gradient(ellipse 45rem 39rem at 92% 11%,#a354382b,transparent 75%),
-    radial-gradient(ellipse 48rem 42rem at 6% 56%,#688da22c,transparent 72%),
-    radial-gradient(ellipse 38rem 44rem at 96% 86%,#a3543825,transparent 75%),
-    repeating-linear-gradient(119deg,#c9e6f007 0 1px,transparent 1px 7px),
-    linear-gradient(160deg,#171a20,#232932 51%,#171a20);
-  color:#f5eee7;
-}
-body::before {
-  content:''; position:absolute; pointer-events:none; inset:0 0 auto; height:100%; z-index:0;
-  background:
-    radial-gradient(circle at 9% 28%,#ffbc77 0 1px,transparent 3.3px),
-    radial-gradient(circle at 15% 53%,#ffbc77 0 1px,transparent 2.7px),
-    radial-gradient(circle at 6% 57%,#ffbc77 0 1px,transparent 3.2px),
-    radial-gradient(circle at 94% 24%,#ffbc77 0 1px,transparent 3.2px),
-    radial-gradient(circle at 97% 70%,#ffbc77 0 1px,transparent 3px),
-    radial-gradient(circle at 9% 91%,#ffbc77 0 1px,transparent 3.1px),
-    radial-gradient(circle at 90% 94%,#ffbc77 0 1px,transparent 3.1px);
-  opacity:.33;
-}
-body { position:relative; }
-@media (prefers-reduced-motion:no-preference){ body::before { animation:steel-embers 3.9s ease-out both; } }
-@keyframes steel-embers { 0% {opacity:.19} 35% {opacity:.78} 60% {opacity:.34} 80% {opacity:.55} 100% {opacity:.33} }
-:root { --paper:#242830; --ink:#f5eee7; --muted:#d0c8c0; --rule:#6b6063; --accent:#ffbd81; --panel:#303440; }
-main {position:relative; z-index:1;}
-.site-nav { background:#20242b; border:1px solid #827473; border-radius:9px; padding-inline:12px; }
-.hero { border:1px solid #d99a646e; box-shadow:0 15px 43px #0d080b56; }
-main > section { color:var(--ink); padding:24px; margin-top:22px; background:linear-gradient(135deg,#2c3039,#252930); border:1px solid #847a786b; border-radius:12px; box-shadow:0 8px 24px #0d080b29; }
-section h2 { color:#ffd09e; }
-.tile { background:#333742; border-color:#625d64; border-left-color:#d48856; }
-.slot { color:#f5eee7; background:linear-gradient(140deg,#373741,#2a2c34); border-color:#a97a5b; }
-.slot svg {color:#ffbd81;}
-.ala-video::after {background:repeating-linear-gradient(136deg, transparent 0 12px,#e7b99c08 13px,transparent 14px 27px);}
-.contact {color:#211c1b;background:#ffbe84;border-color:#ffbe84;}
-.contact:hover {color:#211c1b;background:#ffcc9c;}
-@media(max-width:475px) { main > section {padding:17px 15px;margin-top:14px;} .site-nav {gap:0 6px;padding-inline:6px;} .site-nav a {font-size:.78rem;} }
-
-.work-gallery { display:grid; gap:16px; }
-.work-gallery h3 { color:inherit; margin:6px 0 0; font:650 .86rem/1.3 system-ui,sans-serif; letter-spacing:.10em; text-transform:uppercase; }
-.work-gallery .work-photos,.work-gallery .work-videos { display:grid; gap:12px; grid-template-columns:repeat(2,minmax(0,1fr)); }
-.work-gallery figure { margin:0; overflow:hidden; min-width:0; background:#171c23; color:#f9efe5; border:1px solid #544942; border-radius:10px; }
-.work-gallery figure:focus-within { outline:2px solid #ffad75; outline-offset:3px; }
-.work-gallery figcaption { display:block; margin:0; padding:9px 11px; font:500 .82rem/1.35 system-ui,sans-serif; min-height:44px; }
-.work-gallery img,.work-gallery video { display:block; width:100%; height:auto; border:0; padding:0; background:#11151a; }
-.work-gallery .work-photos img { aspect-ratio:4/3; object-fit:cover; }
-.work-gallery video { aspect-ratio:16/10; object-fit:contain; }
-.work-gallery button { cursor:zoom-in; display:block; width:100%; border:0; background:#11151a; padding:0; }
-.work-gallery button img { transition:filter .18s; }
-.work-gallery button:hover img { filter:brightness(1.14); }
-@media(max-width:520px) { .work-gallery .work-videos { grid-template-columns:1fr; } }
-@media(min-width:650px) { .work-gallery .work-photos { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-@media(min-width:1000px) { .work-gallery .work-photos { grid-template-columns:repeat(4,minmax(0,1fr)); } }
-@media(prefers-reduced-motion:reduce) { .work-gallery button img { transition:none; } }
-
-.work-lightbox { color:#fff4e9; background:#12161c; border:1px solid #695447; border-radius:12px; max-width:min(94vw,1020px); padding:12px; }
-.work-lightbox::backdrop { background:rgb(0 0 0 / .84); }
-.work-lightbox img { display:block; max-width:100%; max-height:73vh; margin:0 auto; object-fit:contain; }
-.work-lightbox button { min-width:44px; min-height:44px; border:1px solid #695447; color:inherit; background:#24292f; border-radius:8px; cursor:pointer; font:inherit; }
-.work-lightbox form { display:flex; justify-content:flex-end; margin-bottom:8px; }
-.work-lightbox p { padding:8px; text-align:center; }
+:root{--bg:#0e1013;--panel:#1b1f25;--panel2:#252b33;--line:#363d47;--ink:#f4ede6;--muted:#b6afa8;--hot:#ff8a2a;--ember:#d4491a;--straw:#ffd37a;--steel:#aab3be;--display:Impact,Haettenschweiler,"Arial Narrow Bold","Arial Black",sans-serif;--bolt:radial-gradient(circle,#e3e7ec 0 1.4px,#5c636d 2px 3.4px,transparent 4px);color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;overflow-x:clip;background:var(--bg) repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 3px);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,p,dl,dd,figure{margin:0}a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:#0e1013ea;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:6px 18px;min-height:58px;flex-wrap:wrap}
+.nav .brand{font:400 1.5rem/1 var(--display);text-transform:uppercase;text-decoration:none;margin-right:auto;color:var(--straw)}
+.nav a:not(.brand){text-decoration:none;color:var(--muted);font-size:.92rem;min-height:44px;display:inline-flex;align-items:center}
+.nav a:not(.brand):hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--muted);font:inherit;font-size:.86rem;min-width:42px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--hot);color:#1d1410;font-weight:700}
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;margin-inline:calc(50% - 50vw);padding:56px max(22px,calc(50vw - 538px)) 64px;min-height:min(88svh,780px);display:grid;gap:40px;align-content:center;background:radial-gradient(ellipse 60rem 30rem at 85% 110%,#d4491a55,transparent 70%),radial-gradient(ellipse 40rem 30rem at 0 0,#5b7fb522,transparent 70%),linear-gradient(180deg,#14171c,#0e1013);border-bottom:1px solid #4a3a30}
+#arc{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.avatar{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;padding:4px;background:conic-gradient(from 200deg,#ff7a1a,#ffd37a,#5b7fb5,#ff7a1a);box-shadow:0 0 40px #d4491a66;margin-bottom:22px}
+.avatar img,.avatar b{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.avatar b{display:grid;place-items:center;background:#1b1f25;color:var(--straw);font:400 2rem/1 var(--display)}
+.hero h1{width:max-content;max-width:100%;font:400 clamp(4.2rem,21vw,10rem)/.84 var(--display);text-transform:uppercase;letter-spacing:.005em;margin:0 0 32px;background:linear-gradient(180deg,#fff 0,#ffe3bd 40%,#ff9a3c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span{display:block}
+.role{font-size:1.2rem;color:var(--straw);font-weight:650;margin-bottom:10px}
+.lead{color:var(--muted);max-width:50ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;border:1px solid var(--hot);text-decoration:none;font-weight:700;transition:background .2s}
+.btn.main{background:var(--hot);color:#1d1410}.btn.main:hover{background:#ffa75a}
+.btn.alt{color:var(--hot)}.btn.alt:hover{background:#ff8a2a22}
+.stats{display:flex;margin-top:30px;border:1px solid var(--line);border-radius:6px;width:max-content;max-width:100%;background:#0e1013b0}
+.stats div{flex:1 1 auto;padding:12px 18px;border-right:1px solid var(--line)}.stats div:last-child{border:0}
+.stats b{display:block;font:400 2.4rem/1 var(--display);color:var(--straw);font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:.82rem}
+.hint{display:none;margin-top:14px;color:var(--muted);font-size:.84rem}
+@media(hover:hover){.hint{display:block}}
+.frame{position:relative;justify-self:end;width:min(100%,330px);aspect-ratio:4/5;padding:10px;border:1px solid #6b5a4c;border-radius:6px;background:linear-gradient(160deg,#2b3139,#1a1e24);box-shadow:0 30px 60px #000a;transform:rotate(2.4deg)}
+.frame img{width:100%;height:100%;object-fit:cover;display:block;border-radius:2px}
+.frame::before,.skills div::before,.box::before,.card::before{content:"";position:absolute;inset:6px;z-index:2;pointer-events:none;background:var(--bolt) 0 0/9px 9px no-repeat,var(--bolt) 100% 0/9px 9px no-repeat}
+@media(min-width:860px){.hero{grid-template-columns:1.5fr 1fr}}
+@media(max-width:600px){.hero{padding:36px 22px 48px;gap:32px}.frame{width:min(70%,240px);justify-self:start}.avatar{width:88px;height:88px}}
+/* sections */
+section{padding:56px 0}
+h2{font:400 clamp(2.2rem,6vw,3.5rem)/1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin-bottom:28px}
+h2::after{content:"";display:block;width:min(220px,60%);height:12px;margin-top:14px;background:radial-gradient(circle at 0 50%,transparent 4.5px,var(--steel) 5px 6.4px,transparent 6.9px) 0 0/10px 100% repeat-x;-webkit-mask:linear-gradient(90deg,#000 30%,transparent);mask:linear-gradient(90deg,#000 30%,transparent)}
+.skills{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.skills div,.box{position:relative;padding:30px 22px 20px;border:1px solid var(--line);border-top-color:#59626d;border-radius:6px;background:linear-gradient(160deg,#252b33,#181c21);box-shadow:inset 0 1px 0 #ffffff12,0 14px 28px #0005}
+.skills div{transition:transform .2s,border-color .2s}.skills div:hover{transform:translateY(-3px);border-color:var(--hot)}
+.skills dt,.box h3{font:400 1.45rem/1.1 var(--display);text-transform:uppercase;color:var(--straw);margin-bottom:8px}
+.skills dd{color:var(--muted);font-size:.94rem}
+.box ul{margin:0;padding-left:18px;color:var(--muted)}.box li{margin-bottom:7px}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+/* gallery */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{min-height:44px;padding:0 20px;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#1d1410;font-weight:700}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid .card:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{position:relative;overflow:hidden;padding:0;border:1px solid #4a525d;border-radius:6px;background:var(--panel2);cursor:zoom-in;aspect-ratio:4/3;display:block;width:100%;color:inherit;box-shadow:0 8px 20px #0006}
+.card img,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s,filter .3s}
+.card:hover img,.card:hover video{transform:scale(1.07);filter:saturate(1.15) contrast(1.05)}
+.card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 40%,#fff5 50%,transparent 60%);transform:translateX(-110%)}
+.card:hover::after{transform:translateX(110%);transition:transform .8s}
+.card .cap{position:absolute;z-index:2;inset:auto 0 0;padding:30px 12px 10px;text-align:left;font-size:.84rem;line-height:1.3;background:linear-gradient(to top,#07090cdd,transparent)}
+.card .cap:empty{display:none}
+.card .play{position:absolute;z-index:2;top:50%;left:50%;width:56px;height:56px;transform:translate(-50%,-50%);border-radius:50%;background:var(--hot);color:#1d1410;display:grid;place-items:center;font-size:1.1rem;padding-left:3px;box-shadow:0 0 0 6px #ff8a2a44,0 0 30px #ff8a2a99}
+.empty{color:var(--muted);padding:30px;border:1px dashed var(--line);border-radius:6px}
+.more{margin-top:20px}
+/* experience */
+.jobs{list-style:none;margin:0;padding:0 0 0 46px;position:relative}
+.jobs::before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:14px;background:radial-gradient(circle at 50% 0,transparent 5px,var(--steel) 5.5px 7px,transparent 7.5px) 0 0/100% 11px repeat-y;-webkit-mask:linear-gradient(#000 75%,transparent);mask:linear-gradient(#000 75%,transparent)}
+.jobs>li{position:relative;padding:0 0 36px}
+.jobs>li::before{content:"";position:absolute;left:-37px;top:9px;width:16px;height:16px;border-radius:50%;background:#fff3d6;box-shadow:0 0 0 4px var(--bg),0 0 18px 6px #ff8a2acc}
+.jobs strong{font:400 1.8rem/1.1 var(--display);text-transform:uppercase}
+.jobs small{display:block;color:var(--straw);margin:2px 0 8px}
+.jobs ul{margin:0;padding-left:18px;color:var(--muted);max-width:64ch}.jobs ul li{padding:0 0 3px}
+/* contact */
+.contact{border-radius:10px;padding:52px 24px;text-align:center;color:#16100c;background:radial-gradient(ellipse at 50% 0,#fff2c9 0,#ffb04a 24%,#ff7a1a 58%,#d4491a 100%);box-shadow:0 0 80px #d4491a55}
+.contact h2::after{margin-inline:auto;filter:brightness(.12)}
+.contact p{color:#3a1d0e;margin:-6px auto 6px;max-width:46ch;font-weight:560}
+.bigtel{display:block;font:400 clamp(2.4rem,9vw,5rem)/1 var(--display);text-decoration:none;color:#16100c;margin:10px 0 18px}.bigtel:hover{text-decoration:underline}
+.contact .cta{justify-content:center;margin:0}
+.contact .btn.main{background:#16100c;border-color:#16100c;color:#ffd9ae}.contact .btn.main:hover{background:#2b1b12}
+.contact .btn.alt{color:#16100c;border-color:#16100c}.contact .btn.alt:hover{background:#16100c1f}
+footer{padding:26px 0 40px;color:var(--muted);font-size:.88rem;text-align:center}
+/* lightbox */
+.lb{width:min(96vw,1100px);max-height:96vh;padding:0;border:1px solid #695447;border-radius:10px;background:#0d1015;color:var(--ink)}
+.lb::backdrop{background:#000d}
+.lb-in{display:grid;grid-template-rows:auto 1fr auto;height:min(92vh,820px)}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 8px 16px;color:var(--muted);font-size:.9rem}
+.stage{display:grid;place-items:center;min-height:0;position:relative;padding:0 56px;touch-action:pan-y}
+.stage img,.stage video{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
+.lb button{min-width:44px;min-height:44px;border:1px solid #4a4038;background:#1b2027;color:inherit;border-radius:8px;font-size:1.2rem;cursor:pointer}
+.lb button:hover{background:#2a313b}
+.nv{position:absolute;top:50%;transform:translateY(-50%)}.nv.p{left:6px}.nv.n{right:6px}
+.lbcap{padding:12px 16px;text-align:center;min-height:48px}
+@media(max-width:600px){.stage{padding:0 8px}.nv{top:auto;bottom:-52px;transform:none}.lbcap{padding-top:56px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img,.card video,.skills div{transition:none}.card:hover::after{transition:none}}
 </style>
 </head>
 <body>
-<main>
-<nav class="site-nav" aria-label="Sections"><a href="#top">Ala Nsira</a><a href="#gallery"><span data-copy="fr" lang="fr">Galerie</span><span data-copy="en" lang="en" hidden>Gallery</span></a><a href="#experience"><span data-copy="fr" lang="fr">Expérience</span><span data-copy="en" lang="en" hidden>Experience</span></a><a href="#contact">Contact</a></nav>
-<header id="top" class="hero"><span class="sparks" aria-hidden="true"><i style="--turn:-83deg;--reach:78px;--delay:-0.2s"></i><i style="--turn:-55deg;--reach:96px;--delay:-1.1s"></i><i style="--turn:-35deg;--reach:61px;--delay:-1.5s"></i><i style="--turn:-19deg;--reach:102px;--delay:-2.1s"></i><i style="--turn:6deg;--reach:134px;--delay:-0.5s"></i><i style="--turn:27deg;--reach:120px;--delay:-1.8s"></i><i style="--turn:46deg;--reach:82px;--delay:-2.4s"></i><i style="--turn:64deg;--reach:110px;--delay:-1.3s"></i><i style="--turn:88deg;--reach:90px;--delay:-0.8s"></i><i style="--turn:108deg;--reach:76px;--delay:-2.1s"></i></span><div class="hero-copy">
-<p class="kicker"><span data-copy="fr" lang="fr">Portfolio de soudure · Sfax, Tunisie</span><span data-copy="en" lang="en" hidden>Welding portfolio · Sfax, Tunisia</span></p>
-<h1>Ala Nsira</h1>
-<p class="role"><span data-copy="fr" lang="fr">Soudeur · Fabrication et montage métallique</span><span data-copy="en" lang="en" hidden>Welder · Metal fabricator &amp; fitter</span></p>
-<p><span data-copy="fr" lang="fr">Cinq ans d’expérience en soudage, fabrication et montage de structures métalliques.</span><span data-copy="en" lang="en" hidden>Five years of experience in welding, metal fabrication and structural assembly.</span></p>
-<div class="ala-stat"><strong aria-hidden="true" id="years">5</strong><span class="visually-hidden" style="position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden">5</span> <span data-copy="fr" lang="fr">ans d’expérience</span><span data-copy="en" lang="en" hidden>years of experience</span></div>
-<nav class="lang" aria-label="Langue de la page" hidden><button type="button" data-lang="fr" lang="fr" aria-pressed="true">Français</button><button type="button" data-lang="en" lang="en" aria-pressed="false">English</button></nav>
-</div><svg class="sketch" viewBox="0 0 360 194" aria-hidden="true" focusable="false">
-<path d="M20 0V194M60 0V194M100 0V194M140 0V194M180 0V194M220 0V194M260 0V194M300 0V194M340 0V194M0 20H360M0 60H360M0 100H360M0 140H360M0 180H360" stroke="var(--rule)" fill="none"/>
-<path d="M40 148l159 25 119-69-153-24zM40 148v12l159 25 119-69v-12m-119 69v12M75 126V43l125 21v82m-125-103 14-8 125 21v82l-14 8M200 64l14-8" fill="var(--paper)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M75 126l125 20m15-9 12-7M76 130l125 20" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 5"/>
-<path d="M208 39l13-16m-2 27 24-6m-44-13 1-16" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
-</svg></header>
-<section aria-labelledby="skills"><h2 id="skills"><span data-copy="fr" lang="fr">Compétences</span><span data-copy="en" lang="en" hidden>Skills</span></h2>
-<dl class="grid"><div class="tile"><dt><span data-copy="fr" lang="fr">SMAW</span><span data-copy="en" lang="en" hidden>SMAW</span></dt><dd><span data-copy="fr" lang="fr">Soudage à l’arc à l’électrode enrobée</span><span data-copy="en" lang="en" hidden>Shielded metal arc welding</span></dd></div><div class="tile"><dt><span data-copy="fr" lang="fr">MAG · CO₂</span><span data-copy="en" lang="en" hidden>MAG · CO₂</span></dt><dd><span data-copy="fr" lang="fr">Soudage MAG sous CO₂</span><span data-copy="en" lang="en" hidden>MAG welding using CO₂</span></dd></div><div class="tile"><dt><span data-copy="fr" lang="fr">Fabrication métallique</span><span data-copy="en" lang="en" hidden>Metal fabrication</span></dt><dd><span data-copy="fr" lang="fr">Façonnage et ajustage de pièces</span><span data-copy="en" lang="en" hidden>Shaping and fitting metal parts</span></dd></div><div class="tile"><dt><span data-copy="fr" lang="fr">Montage de structures</span><span data-copy="en" lang="en" hidden>Structural assembly</span></dt><dd><span data-copy="fr" lang="fr">Assemblage de structures métalliques</span><span data-copy="en" lang="en" hidden>Assembly of metal structures</span></dd></div></dl></section>
-<section aria-labelledby="gallery"><h2 id="gallery"><span data-copy="fr" lang="fr">Galerie de réalisations</span><span data-copy="en" lang="en" hidden>Work gallery</span></h2>
-<div class="work-gallery"><h3>Photos</h3><div class="work-photos"><figure><button type="button" class="work-photo" data-fr="Escalier métallique, vue de côté" data-en="Metal staircase, side view"><img src="media/photo-01.webp" loading="lazy" decoding="async" alt="Escalier métallique, vue de côté"></button><figcaption><span data-copy="fr" lang="fr">Escalier métallique, vue de côté</span><span data-copy="en" lang="en" hidden>Metal staircase, side view</span></figcaption></figure><figure><button type="button" class="work-photo" data-fr="Charpente de toiture" data-en="Roof framing"><img src="media/photo-15.webp" loading="lazy" decoding="async" alt="Charpente de toiture"></button><figcaption><span data-copy="fr" lang="fr">Charpente de toiture</span><span data-copy="en" lang="en" hidden>Roof framing</span></figcaption></figure><figure><button type="button" class="work-photo" data-fr="Structure métallique en atelier" data-en="Metal frame in the workshop"><img src="media/photo-05.webp" loading="lazy" decoding="async" alt="Structure métallique en atelier"></button><figcaption><span data-copy="fr" lang="fr">Structure métallique en atelier</span><span data-copy="en" lang="en" hidden>Metal frame in the workshop</span></figcaption></figure><figure><button type="button" class="work-photo" data-fr="Bardage métallique bleu" data-en="Blue metal cladding"><img src="media/photo-12.webp" loading="lazy" decoding="async" alt="Bardage métallique bleu"></button><figcaption><span data-copy="fr" lang="fr">Bardage métallique bleu</span><span data-copy="en" lang="en" hidden>Blue metal cladding</span></figcaption></figure><figure><button type="button" class="work-photo" data-fr="Cadre avec renforts" data-en="Frame with braces"><img src="media/photo-06.webp" loading="lazy" decoding="async" alt="Cadre avec renforts"></button><figcaption><span data-copy="fr" lang="fr">Cadre avec renforts</span><span data-copy="en" lang="en" hidden>Frame with braces</span></figcaption></figure><figure><button type="button" class="work-photo" data-fr="Escalier métallique, vue de face" data-en="Metal staircase, front view"><img src="media/photo-02.webp" loading="lazy" decoding="async" alt="Escalier métallique, vue de face"></button><figcaption><span data-copy="fr" lang="fr">Escalier métallique, vue de face</span><span data-copy="en" lang="en" hidden>Metal staircase, front view</span></figcaption></figure><figure><button type="button" class="work-photo" data-fr="Escalier et ossature du palier" data-en="Staircase and landing frame"><img src="media/photo-16.webp" loading="lazy" decoding="async" alt="Escalier et ossature du palier"></button><figcaption><span data-copy="fr" lang="fr">Escalier et ossature du palier</span><span data-copy="en" lang="en" hidden>Staircase and landing frame</span></figcaption></figure><figure><button type="button" class="work-photo" data-fr="Cadre métallique en atelier" data-en="Metal framework in the workshop"><img src="media/photo-11.webp" loading="lazy" decoding="async" alt="Cadre métallique en atelier"></button><figcaption><span data-copy="fr" lang="fr">Cadre métallique en atelier</span><span data-copy="en" lang="en" hidden>Metal framework in the workshop</span></figcaption></figure><figure><button type="button" class="work-photo" data-fr="Vue d’ensemble du raccord métallique" data-en="Overview of the metal connection"><img src="media/photo-09.webp" loading="lazy" decoding="async" alt="Vue d’ensemble du raccord métallique"></button><figcaption><span data-copy="fr" lang="fr">Vue d’ensemble du raccord métallique</span><span data-copy="en" lang="en" hidden>Overview of the metal connection</span></figcaption></figure><figure><button type="button" class="work-photo" data-fr="Détail d’un raccord métallique" data-en="Metal connection detail"><img src="media/photo-10.webp" loading="lazy" decoding="async" alt="Détail d’un raccord métallique"></button><figcaption><span data-copy="fr" lang="fr">Détail d’un raccord métallique</span><span data-copy="en" lang="en" hidden>Metal connection detail</span></figcaption></figure><figure><button type="button" class="work-photo" data-fr="Profilés en acier" data-en="Steel sections"><img src="media/photo-07.webp" loading="lazy" decoding="async" alt="Profilés en acier"></button><figcaption><span data-copy="fr" lang="fr">Profilés en acier</span><span data-copy="en" lang="en" hidden>Steel sections</span></figcaption></figure><figure><button type="button" class="work-photo" data-fr="Poutres métalliques" data-en="Metal beams"><img src="media/photo-08.webp" loading="lazy" decoding="async" alt="Poutres métalliques"></button><figcaption><span data-copy="fr" lang="fr">Poutres métalliques</span><span data-copy="en" lang="en" hidden>Metal beams</span></figcaption></figure><figure><button type="button" class="work-photo" data-fr="Bardage vert et bleu" data-en="Green and blue cladding"><img src="media/photo-13.webp" loading="lazy" decoding="async" alt="Bardage vert et bleu"></button><figcaption><span data-copy="fr" lang="fr">Bardage vert et bleu</span><span data-copy="en" lang="en" hidden>Green and blue cladding</span></figcaption></figure><figure><button type="button" class="work-photo" data-fr="Détail du bardage bleu" data-en="Blue cladding detail"><img src="media/photo-14.webp" loading="lazy" decoding="async" alt="Détail du bardage bleu"></button><figcaption><span data-copy="fr" lang="fr">Détail du bardage bleu</span><span data-copy="en" lang="en" hidden>Blue cladding detail</span></figcaption></figure></div><h3><span data-copy="fr" lang="fr">Vidéos</span><span data-copy="en" lang="en" hidden>Videos</span></h3><div class="work-videos"><figure><video controls playsinline preload="none" poster="media/poster-1.webp" aria-label="Ossature et panneaux métalliques" data-fr="Ossature et panneaux métalliques" data-en="Metal framing and panels"><source src="media/video-1.mp4" type="video/mp4"></video><figcaption><span data-copy="fr" lang="fr">Ossature et panneaux métalliques</span><span data-copy="en" lang="en" hidden>Metal framing and panels</span></figcaption></figure><figure><video controls playsinline preload="none" poster="media/poster-2.webp" aria-label="Escalier vu du palier" data-fr="Escalier vu du palier" data-en="Staircase viewed from the landing"><source src="media/video-2.mp4" type="video/mp4"></video><figcaption><span data-copy="fr" lang="fr">Escalier vu du palier</span><span data-copy="en" lang="en" hidden>Staircase viewed from the landing</span></figcaption></figure></div></div>
-<p class="post"><a href="https://fr.linkedin.com/posts/ala-nsira-407894251_montage-et-fabrication-activity-7117614572869410817-Aoa_" target="_blank" rel="noopener noreferrer"><span data-copy="fr" lang="fr">Voir la publication « Montage et fabrication » sur LinkedIn</span><span data-copy="en" lang="en" hidden>See the “Montage et fabrication” post on LinkedIn</span></a></p></section>
-<section aria-labelledby="experience"><h2 id="experience"><span data-copy="fr" lang="fr">Expérience professionnelle</span><span data-copy="en" lang="en" hidden>Work experience</span></h2>
-<ul class="jobs"><li><div><strong>BCCM Métallique</strong><small><span data-copy="fr" lang="fr">Depuis mai 2023</span><span data-copy="en" lang="en" hidden>Since May 2023</span> · Sfax</small></div><p><span data-copy="fr" lang="fr">Positionnement, ajustage et façonnage de pièces métalliques selon les exigences techniques.</span><span data-copy="en" lang="en" hidden>Positioning, fitting and shaping metal parts to technical requirements.</span></p></li><li><div><strong>SATIM</strong><small><span data-copy="fr" lang="fr">Avril 2022 à janvier 2023</span><span data-copy="en" lang="en" hidden>April 2022 to January 2023</span> · Sfax</small></div><p><span data-copy="fr" lang="fr">Installation, réglage et façonnage de pièces métalliques.</span><span data-copy="en" lang="en" hidden>Installing, adjusting and shaping metal parts.</span></p></li><li><div><strong>GMP</strong><small><span data-copy="fr" lang="fr">Novembre 2019 à novembre 2021</span><span data-copy="en" lang="en" hidden>November 2019 to November 2021</span> · Sfax</small></div><p><span data-copy="fr" lang="fr">Positionnement, ajustage et façonnage de pièces métalliques.</span><span data-copy="en" lang="en" hidden>Positioning, fitting and shaping metal parts.</span></p></li></ul></section>
-<section aria-labelledby="training"><h2 id="training"><span data-copy="fr" lang="fr">Formation et langues</span><span data-copy="en" lang="en" hidden>Training and languages</span></h2>
-<div class="row"><strong><span data-copy="fr" lang="fr">Diplôme en soudage à l’arc électrique</span><span data-copy="en" lang="en" hidden>Diploma in electric arc welding</span></strong><p><span data-copy="fr" lang="fr">Centre de formation et d’apprentissage de Bach Hamba, Sfax · 2019–2021</span><span data-copy="en" lang="en" hidden>Bach Hamba vocational training centre, Sfax · 2019–2021</span></p></div>
-<div class="row"><strong><span data-copy="fr" lang="fr">Langues</span><span data-copy="en" lang="en" hidden>Languages</span></strong><p><span data-copy="fr" lang="fr">Arabe : langue maternelle. Comprend le français et l’anglais.</span><span data-copy="en" lang="en" hidden>Arabic: native. Understands French and English.</span></p></div></section>
-<section aria-labelledby="contact"><h2 id="contact">Contact</h2>
-<a class="contact" href="https://www.linkedin.com/in/ala-nsira-407894251/" target="_blank" rel="noopener noreferrer"><span data-copy="fr" lang="fr">Voir le profil LinkedIn d’Ala</span><span data-copy="en" lang="en" hidden>View Ala’s LinkedIn profile</span> <span aria-hidden="true">↗</span></a></section>
-<footer>Ala Nsira · <span data-copy="fr" lang="fr">Portfolio de soudure</span><span data-copy="en" lang="en" hidden>Welding portfolio</span></footer>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+<a class="brand" href="#top">Ala Nsira</a>
+<a href="#gallery" data-en="Gallery" data-it="Galleria">Galerie</a><a href="#experience" data-en="Experience" data-it="Esperienza">Expérience</a><a href="#contact">Contact</a>
+<div class="lang" role="group" aria-label="Langue / Language / Lingua"><button type="button" data-l="fr" aria-pressed="true" lang="fr">FR</button><button type="button" data-l="en" aria-pressed="false" lang="en">EN</button><button type="button" data-l="it" aria-pressed="false" lang="it">IT</button></div>
+</div></nav>
+
+<main id="top" class="wrap">
+<header class="hero"><canvas id="arc" aria-hidden="true"></canvas>
+<div>
+<span class="avatar" id="avatar"><img id="avImg" alt="Ala Nsira" hidden><b id="avIni">AN</b></span>
+<h1><span>Ala</span> <span>Nsira</span></h1>
+<p class="role" data-en="Welder, metal fabricator and fitter · Sfax, Tunisia" data-it="Saldatore, carpentiere e montatore metallico · Sfax, Tunisia">Soudeur, fabrication et montage métallique · Sfax, Tunisie</p>
+<p class="lead" data-en="Reliable welder and metal fabricator with 6 years of hands-on experience in SMAW and MAG welding. Fabricating, fitting and assembling metal structures from technical drawings, with safety first." data-it="Saldatore e carpentiere metallico affidabile, con 6 anni di esperienza pratica in saldatura SMAW e MAG. Fabbricazione, assemblaggio e montaggio di strutture metalliche da disegni tecnici, con la sicurezza al primo posto.">Soudeur et monteur métallique fiable, avec 6 ans d’expérience en soudage SMAW et MAG. Fabrication, ajustage et assemblage de structures métalliques à partir de plans techniques, en toute sécurité.</p>
+<div class="cta">
+<a class="btn main" href="#gallery" data-en="See my work" data-it="Guarda i miei lavori">Voir mes réalisations</a>
+<a class="btn alt" href="#contact" data-en="Contact Ala" data-it="Contatta Ala">Contacter Ala</a>
+</div>
+<div class="stats">
+<div><b>6</b><span data-en="years of experience" data-it="anni di esperienza">ans d’expérience</span></div>
+<div><b id="nP">0</b><span data-en="photos" data-it="foto">photos</span></div>
+<div><b id="nV">0</b><span data-en="videos" data-it="video">vidéos</span></div>
+</div>
+<p class="hint" data-en="Tip: move your mouse over this area to weld." data-it="Suggerimento: muovi il mouse in quest’area per saldare.">Astuce : passe la souris dans cette zone pour souder.</p>
+</div>
+<figure class="frame" id="heroFrame" hidden><img id="heroImg" alt=""></figure>
+</header>
+
+<section aria-labelledby="sk"><h2 id="sk" data-en="Skills" data-it="Competenze">Compétences</h2>
+<dl class="skills"><div><dt>SMAW · MAG · CO₂</dt><dd data-en="Shielded metal arc and MAG welding with CO₂" data-it="Saldatura ad arco con elettrodo rivestito e MAG con CO₂">Soudage à l’électrode enrobée et MAG sous CO₂</dd></div><div><dt data-en="Welding positions" data-it="Posizioni di saldatura">Positions de soudage</dt><dd data-en="Flat, horizontal, vertical and overhead" data-it="Piana, orizzontale, verticale e sopra testa">À plat, horizontale, verticale et au plafond</dd></div><div><dt data-en="Metal fabrication" data-it="Carpenteria metallica">Fabrication métallique</dt><dd data-en="Fit-up, tack welding, alignment, cutting, grinding, drilling, finishing and repair" data-it="Assemblaggio, puntatura, allineamento, taglio, smerigliatura, foratura, finitura e riparazione">Ajustage, pointage, alignement, découpe, meulage, perçage, finition et réparation</dd></div><div><dt data-en="Technical drawings" data-it="Disegni tecnici">Plans techniques</dt><dd data-en="Blueprint reading, measuring and marking (tape, square, level)" data-it="Lettura dei disegni, misurazione e tracciatura (metro, squadra, livella)">Lecture de plans, mesure et traçage (mètre, équerre, niveau)</dd></div><div><dt data-en="Quality" data-it="Qualità">Qualité</dt><dd data-en="Visual weld inspection and defect correction" data-it="Controllo visivo delle saldature e correzione dei difetti">Contrôle visuel des soudures et correction des défauts</dd></div><div><dt data-en="Safety" data-it="Sicurezza">Sécurité</dt><dd data-en="PPE use, safe handling of equipment, workshop and on-site safety rules" data-it="Uso dei DPI, uso sicuro delle attrezzature, regole di sicurezza in officina e in cantiere">Port des EPI, manipulation sûre du matériel, règles de sécurité en atelier et sur chantier</dd></div></dl></section>
+
+<section id="gallery" aria-labelledby="gl"><h2 id="gl" data-en="Work gallery" data-it="Galleria dei lavori">Galerie de réalisations</h2>
+<div class="filters" role="group" aria-label="Filtre">
+<button class="chip" type="button" data-f="all" aria-pressed="true" data-en="All" data-it="Tutto">Tout</button>
+<button class="chip" type="button" data-f="photo" aria-pressed="false" data-en="Photos" data-it="Foto">Photos</button>
+<button class="chip" type="button" data-f="video" aria-pressed="false" data-en="Videos" data-it="Video">Vidéos</button>
+</div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="experience" aria-labelledby="ex"><h2 id="ex" data-en="Work experience" data-it="Esperienza professionale">Expérience professionnelle</h2>
+<ul class="jobs"><li><strong>BCCM Métallique</strong><small data-en="Welder · Since May 2023 · Sfax" data-it="Saldatore · Da maggio 2023 · Sfax">Soudeur · Depuis mai 2023 · Sfax</small><ul><li data-en="Positioning, adjusting and shaping metal components according to drawings and specifications" data-it="Posizionamento, regolazione e sagomatura dei componenti metallici secondo disegni e specifiche">Positionnement, ajustage et façonnage de pièces métalliques selon les plans et spécifications</li><li data-en="Welding metal structures using SMAW and MAG processes" data-it="Saldatura di strutture metalliche con processi SMAW e MAG">Soudage de structures métalliques en SMAW et MAG</li><li data-en="Fit-up, grinding and finishing to meet quality standards" data-it="Assemblaggio, smerigliatura e finitura secondo gli standard di qualità">Ajustage, meulage et finition conformes aux exigences qualité</li><li data-en="Following safety rules and keeping the work area organized" data-it="Rispetto delle norme di sicurezza e area di lavoro in ordine">Respect des règles de sécurité et zone de travail rangée</li></ul></li><li><strong>SATIM</strong><small data-en="Welder · April 2022 to January 2023 · Sfax" data-it="Saldatore · Da aprile 2022 a gennaio 2023 · Sfax">Soudeur · Avril 2022 à janvier 2023 · Sfax</small><ul><li data-en="Installing, calibrating and shaping metal components" data-it="Installazione, calibrazione e sagomatura di componenti metallici">Installation, calibrage et façonnage de pièces métalliques</li><li data-en="Welding and assembling metal parts to technical specifications" data-it="Saldatura e assemblaggio di parti metalliche secondo le specifiche tecniche">Soudage et assemblage selon les spécifications techniques</li><li data-en="Checking dimensions and weld quality before delivery" data-it="Controllo delle dimensioni e della qualità delle saldature prima della consegna">Contrôle des dimensions et de la qualité des soudures avant livraison</li></ul></li><li><strong>GMP</strong><small data-en="Welder · November 2019 to November 2021 · Sfax" data-it="Saldatore · Da novembre 2019 a novembre 2021 · Sfax">Soudeur · Novembre 2019 à novembre 2021 · Sfax</small><ul><li data-en="Arc welding and assembly of metal parts" data-it="Saldatura ad arco e assemblaggio di parti metalliche">Soudage à l’arc et assemblage de pièces métalliques</li><li data-en="Developing practical skills in SMAW and metal fabrication during professional training" data-it="Sviluppo di competenze pratiche in SMAW e carpenteria metallica durante la formazione professionale">Acquisition de compétences pratiques en SMAW et fabrication métallique pendant la formation professionnelle</li></ul></li></ul></section>
+
+<section aria-labelledby="tr"><h2 id="tr" data-en="Education, languages and strengths" data-it="Formazione, lingue e qualità">Formation, langues et qualités</h2>
+<div class="two"><div class="box"><h3 data-en="Education" data-it="Formazione">Formation</h3><ul><li data-en="Diploma in Electric Arc Welding, Bach Hamba Training and Apprenticeship Center, Sfax (2019–2021)" data-it="Diploma in saldatura ad arco elettrico, Centro di formazione e apprendistato di Bach Hamba, Sfax (2019–2021)">Diplôme en soudage à l’arc électrique, Centre de formation et d’apprentissage de Bach Hamba, Sfax (2019–2021)</li><li data-en="Middle School Diploma, Bir Ali Middle School, Tunisia (2016–2019)" data-it="Diploma di scuola media, Scuola media di Bir Ali, Tunisia (2016–2019)">Diplôme de fin d’études du collège, Collège de Bir Ali (2016–2019)</li></ul></div><div class="box"><h3 data-en="Languages" data-it="Lingue">Langues</h3><ul><li data-en="Arabic: native" data-it="Arabo: madrelingua">Arabe : langue maternelle</li><li data-en="French: basic, understands technical drawings and work instructions" data-it="Francese: base, comprende i disegni tecnici e le istruzioni di lavoro">Français : notions, comprend les plans techniques et les consignes de travail</li><li data-en="English: basic, understands technical drawings and work instructions" data-it="Inglese: base, comprende i disegni tecnici e le istruzioni di lavoro">Anglais : notions, comprend les plans techniques et les consignes de travail</li></ul></div><div class="box"><h3 data-en="Strengths" data-it="Qualità">Qualités</h3><ul><li data-en="Attention to detail and precision" data-it="Attenzione ai dettagli e precisione">Rigueur et précision</li><li data-en="Teamwork and collaboration" data-it="Lavoro di squadra e collaborazione">Esprit d’équipe et collaboration</li><li data-en="Discipline and reliability" data-it="Disciplina e affidabilità">Discipline et fiabilité</li><li data-en="Ability to work under deadlines" data-it="Capacità di lavorare nel rispetto delle scadenze">Respect des délais</li><li data-en="Willingness to learn" data-it="Voglia di imparare">Envie d’apprendre</li></ul></div><div class="box"><h3 data-en="Driving licence" data-it="Patente">Permis de conduire</h3><ul><li data-en="Holds a driving licence" data-it="Titolare di patente di guida">Titulaire du permis de conduire</li></ul></div></div></section>
+
+<section id="contact" aria-labelledby="ct"><div class="contact"><h2 id="ct">Contact</h2>
+<p data-en="A project, a quote or a job offer? Contact Ala directly." data-it="Un progetto, un preventivo o un’offerta di lavoro? Contatta Ala direttamente.">Un projet, un devis ou une offre d’emploi ? Contactez Ala directement.</p>
+<a class="bigtel" href="tel:+21656850371">+216 56 850 371</a>
+<div class="cta"><a class="btn main" href="mailto:ala.alansira@gmail.com">ala.alansira@gmail.com</a><a class="btn alt" href="https://www.linkedin.com/in/ala-nsira-407894251/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div></section>
 </main>
-<dialog class="work-lightbox" aria-labelledby="lightbox-caption"><form method="dialog"><button aria-label="Fermer">×</button></form><img alt=""><p id="lightbox-caption"></p></dialog>
+<footer>Ala Nsira · <span data-en="Welding portfolio" data-it="Portfolio di saldatura">Portfolio de soudure</span></footer>
+
+<dialog class="lb" id="lb" aria-label="Galerie"><div class="lb-in">
+<div class="lb-top"><span id="count"></span><button type="button" id="x" aria-label="Fermer">×</button></div>
+<div class="stage" id="stage"><button type="button" class="nv p" id="pv" aria-label="Précédent">‹</button><div id="media" style="display:contents"></div><button type="button" class="nv n" id="nx" aria-label="Suivant">›</button></div>
+<p class="lbcap" id="lbcap"></p></div></dialog>
+
+<script src="media.js"></script>
 <script>
 (() => {
-  const nav = document.querySelector('.lang');
-  const strings = document.querySelectorAll('[data-copy]');
-  const buttons = nav.querySelectorAll('[data-lang]');
-  const lightbox = document.querySelector('.work-lightbox');
-  document.querySelectorAll('.work-photo').forEach(button => button.addEventListener('click', () => {
-    const photo = button.querySelector('img');
-    lightbox.querySelector('img').src = photo.src;
-    lightbox.querySelector('#lightbox-caption').textContent = photo.alt;
-    lightbox.showModal();
-  }));
-  lightbox.addEventListener('click', event => { if (event.target === lightbox) {
-    const r = lightbox.getBoundingClientRect();
-    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) lightbox.close();
-  } });
-  function changeLanguage(lang) {
-    document.documentElement.lang = lang;
-    document.title = lang === 'en' ? 'Ala Nsira | Welding portfolio' : 'Ala Nsira | Portfolio de soudure';
-    nav.setAttribute('aria-label', lang === 'en' ? 'Page language' : 'Langue de la page');
-    document.querySelector('.site-nav').setAttribute('aria-label', lang === 'en' ? 'Sections' : 'Rubriques');
-    lightbox.querySelector('button').setAttribute('aria-label', lang === 'en' ? 'Close' : 'Fermer');
-    document.querySelectorAll('.work-photo, .work-videos video').forEach(node => {
-      if (node.tagName === 'BUTTON') node.querySelector('img').alt = node.dataset[lang];
-      else node.setAttribute('aria-label', node.dataset[lang]);
-    });
-    strings.forEach(node => { node.hidden = node.dataset.copy !== lang; });
-    buttons.forEach(button => { button.setAttribute('aria-pressed', String(button.dataset.lang === lang)); });
+  const M = window.MEDIA || [], $ = s => document.querySelector(s);
+  let lang = 'fr', filter = 'all', list = [], cur = 0;
+  const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const cap = m => m[lang] || m.fr || '';
+  const T = {fr:{empty:'Aucune réalisation pour le moment.',close:'Fermer',prev:'Précédent',next:'Suivant',title:'Ala Nsira | Portfolio de soudure'},
+             en:{empty:'No work to show yet.',close:'Close',prev:'Previous',next:'Next',title:'Ala Nsira | Welding portfolio'},
+             it:{empty:'Nessun lavoro da mostrare per ora.',close:'Chiudi',prev:'Precedente',next:'Successivo',title:'Ala Nsira | Portfolio di saldatura'}};
+  document.querySelectorAll('[data-en]').forEach(n => n.dataset.fr = n.textContent);
+  $('#nP').textContent = M.filter(m => m.type === 'photo').length;
+  $('#nV').textContent = M.filter(m => m.type === 'video').length;
+  if (window.PROFILE) { $('#avImg').src = window.PROFILE; $('#avImg').hidden = false; $('#avIni').hidden = true; }
+  const first = M.find(m => m.type === 'photo');
+  if (first) { $('#heroImg').src = first.src; $('#heroFrame').hidden = false; }
+
+  function grid() {
+    list = M.filter(m => filter === 'all' || m.type === filter);
+    $('#grid').innerHTML = list.length ? list.map((m, i) => {
+      const v = m.type === 'video';
+      const thumb = v ? (m.poster ? `<img src="${m.poster}" alt="" loading="lazy">` : `<video src="${m.src}#t=0.5" preload="metadata" muted playsinline></video>`)
+                      : `<img src="${m.src}" alt="${esc(cap(m))}" loading="lazy" decoding="async">`;
+      return `<button class="card" type="button" data-k="${i}" aria-label="${esc(cap(m) || (v ? 'Video' : 'Photo'))}">${thumb}${v ? '<span class="play" aria-hidden="true">▶</span>' : ''}<span class="cap">${esc(cap(m))}</span></button>`;
+    }).join('') : `<p class="empty">${T[lang].empty}</p>`;
   }
-  buttons.forEach(button => { button.addEventListener('click', () => changeLanguage(button.dataset.lang)); });
-  nav.hidden = false;
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const years = document.getElementById('years');
-    const start = performance.now();
-    const frame = (now) => {
-      years.textContent = String(Math.min(5, 1 + Math.floor(Math.max(0, now - start) / 116)));
-      if (now - start < 480) requestAnimationFrame(frame);
-    };
-    requestAnimationFrame(frame);
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => { entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add('reveal'); observer.unobserve(entry.target); }
-      }); }, {rootMargin: '0px 0px -8% 0px'});
-      document.querySelectorAll('section').forEach(section => observer.observe(section));
+  function show() {
+    const m = list[cur];
+    $('#media').innerHTML = m.type === 'video'
+      ? `<video src="${m.src}" ${m.poster ? `poster="${m.poster}"` : ''} controls autoplay playsinline></video>`
+      : `<img src="${m.src}" alt="${esc(cap(m))}">`;
+    $('#lbcap').textContent = cap(m);
+    $('#count').textContent = `${cur + 1} / ${list.length}`;
+  }
+  const go = d => { cur = (cur + d + list.length) % list.length; show(); };
+  $('#grid').addEventListener('click', e => { const b = e.target.closest('.card'); if (b) { cur = +b.dataset.k; show(); $('#lb').showModal(); } });
+  $('#x').onclick = () => $('#lb').close();
+  $('#pv').onclick = () => go(-1); $('#nx').onclick = () => go(1);
+  $('#lb').addEventListener('close', () => { $('#media').innerHTML = ''; });
+  $('#stage').addEventListener('click', e => { if (e.target.id === 'stage') $('#lb').close(); });
+  document.addEventListener('keydown', e => { if (!$('#lb').open) return; if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
+  let sx = 0;
+  $('#stage').addEventListener('touchstart', e => { sx = e.changedTouches[0].clientX; }, {passive:true});
+  $('#stage').addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) go(d < 0 ? 1 : -1); });
+  document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {
+    filter = b.dataset.f;
+    document.querySelectorAll('[data-f]').forEach(c => c.setAttribute('aria-pressed', c === b));
+    grid();
+  });
+  function setLang(l) {
+    lang = l; document.documentElement.lang = l; document.title = T[l].title;
+    document.querySelectorAll('[data-en]').forEach(n => n.textContent = n.dataset[l]);
+    document.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+    $('#x').setAttribute('aria-label', T[l].close); $('#pv').setAttribute('aria-label', T[l].prev); $('#nx').setAttribute('aria-label', T[l].next);
+    grid();
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => setLang(b.dataset.l));
+  let saved = 'fr'; try { saved = localStorage.getItem('lang') || 'fr'; } catch (e) {}
+  T[saved] && saved !== 'fr' ? setLang(saved) : grid();
+})();
+</script>
+<script>
+(() => {
+  const hero = document.querySelector('.hero'), cv = document.getElementById('arc'), ctx = cv.getContext('2d'), h1 = hero.querySelector('h1');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stops = [[0,[255,246,220]],[.3,[255,170,70]],[1.2,[230,80,25]],[3,[110,50,40]],[5,[120,128,140]]];
+  let W = 0, H = 0, pts = [], sp = [], torch = null, auto = null, newStroke = true, run = false, last = 0, tt;
+  const now = () => performance.now() / 1000;
+  function col(a) {
+    for (let i = 1; i < stops.length; i++) if (a <= stops[i][0]) {
+      const [a0, c0] = stops[i-1], [a1, c1] = stops[i], k = (a - a0) / (a1 - a0);
+      return 'rgb(' + c0.map((v, j) => Math.round(v + (c1[j] - v) * k)).join() + ')';
     }
+    return 'rgb(120,128,140)';
   }
+  function size() {
+    const d = Math.min(devicePixelRatio || 1, 2), r = hero.getBoundingClientRect();
+    W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function burst(x, y, n) {
+    for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * 2.6, v = 80 + Math.random() * 260;
+      sp.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 0, m: .35 + Math.random() * .5}); }
+  }
+  function add(x, y, t) {
+    pts.push({x, y, t, b: newStroke}); newStroke = false;
+    if (pts.length > 1100) pts.shift();
+    if (!reduce && Math.random() < .45) burst(x, y, 1);
+  }
+  function draw() {
+    const t = now(); ctx.clearRect(0, 0, W, H); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (let i = 1; i < pts.length; i++) { const p = pts[i], q = pts[i-1]; if (p.b) continue;
+      ctx.strokeStyle = col(t - p.t); ctx.lineWidth = 7.5; ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(p.x, p.y); ctx.stroke(); }
+    ctx.lineWidth = 1.3;
+    for (let i = 1; i < pts.length; i += 2) { const p = pts[i], q = pts[i-1]; if (p.b) continue;
+      const a = t - p.t, an = Math.atan2(p.y - q.y, p.x - q.x);
+      ctx.strokeStyle = a < 1.2 ? 'rgba(255,240,200,.55)' : 'rgba(225,232,240,.4)';
+      ctx.beginPath(); ctx.arc(p.x, p.y, 3.6, an + Math.PI - 1.15, an + Math.PI + 1.15); ctx.stroke(); }
+    ctx.globalCompositeOperation = 'lighter';
+    if (torch) { const g = ctx.createRadialGradient(torch.x, torch.y, 0, torch.x, torch.y, 46);
+      g.addColorStop(0, 'rgba(220,240,255,.95)'); g.addColorStop(.25, 'rgba(255,190,110,.55)'); g.addColorStop(1, 'rgba(255,100,20,0)');
+      ctx.fillStyle = g; ctx.fillRect(torch.x - 46, torch.y - 46, 92, 92); }
+    ctx.lineWidth = 1.8;
+    for (const s of sp) { const k = 1 - s.l / s.m;
+      ctx.strokeStyle = 'rgba(255,' + ((150 + 100 * k) | 0) + ',' + ((60 + 80 * k) | 0) + ',' + k + ')';
+      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * .025, s.y - s.vy * .025); ctx.stroke(); }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  function loop() {
+    const t = now(), dt = Math.min(.05, t - last); last = t;
+    if (auto) {
+      const p = Math.min(1, (t - auto.t0) / auto.dur), nx = auto.x0 + (auto.x1 - auto.x0) * p;
+      while (auto.x < nx) { auto.x += 3.2; add(auto.x, auto.y0 + Math.sin((auto.x - auto.x0) * .045) * 3.5, t); }
+      torch = {x: auto.x, y: auto.y0 + Math.sin((auto.x - auto.x0) * .045) * 3.5};
+      if (p >= 1) { auto = null; torch = null; }
+    }
+    sp = sp.filter(s => { s.vy += 620 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.l += dt; return s.l < s.m; });
+    draw();
+    const newest = pts.length ? t - pts[pts.length - 1].t : 99;
+    if (torch || auto || sp.length || newest < 5.2) requestAnimationFrame(loop); else run = false;
+  }
+  const start = () => { if (!run) { run = true; last = now(); requestAnimationFrame(loop); } };
+  function paint(instant) {
+    const r = hero.getBoundingClientRect(), hr = h1.getBoundingClientRect();
+    const y0 = hr.bottom - r.top + 16, x0 = hr.left - r.left, x1 = x0 + hr.width;
+    pts = []; sp = []; newStroke = true;
+    if (instant || reduce) {
+      for (let x = x0; x <= x1; x += 3.2) pts.push({x, y: y0 + Math.sin((x - x0) * .045) * 3.5, t: now() - 9, b: x === x0});
+      draw(); return;
+    }
+    auto = {x0, x1, y0, x: x0, t0: now(), dur: Math.max(1.4, (x1 - x0) / 520)}; start();
+  }
+  const init = () => { size(); paint(false); };
+  document.fonts && document.fonts.ready ? document.fonts.ready.then(init) : init();
+  let rw = 0, rt;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
+    const w = hero.getBoundingClientRect().width; if (Math.abs(w - rw) < 2 && rw) return; rw = w;
+    auto = null; torch = null; size(); paint(true); }, 160); });
+  if (reduce) return;
+  hero.addEventListener('pointermove', e => {
+    if (auto) return;
+    const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, l = pts[pts.length - 1], t = now();
+    if (torch && l && !newStroke) { const d = Math.hypot(x - l.x, y - l.y);
+      for (let s = 3.2; s < d; s += 3.2) add(l.x + (x - l.x) * s / d, l.y + (y - l.y) * s / d, t);
+    } else { newStroke = true; add(x, y, t); }
+    torch = {x, y}; clearTimeout(tt); tt = setTimeout(() => { torch = null; newStroke = true; start(); }, 140); start();
+  });
+  hero.addEventListener('pointerleave', () => { torch = null; newStroke = true; });
+  hero.addEventListener('pointerdown', e => { const r = hero.getBoundingClientRect(); burst(e.clientX - r.left, e.clientY - r.top, 28); start(); });
 })();
 </script>
 </body>

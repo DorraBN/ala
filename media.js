@@ -1,0 +1,2 @@
+window.PROFILE = "";
+window.MEDIA = [];
